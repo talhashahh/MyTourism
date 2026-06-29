@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Travio by Umar Shah — Pakistan's premier travel experience. Explore breathtaking destinations through stunning HD photography and drone cinematography.">
+    <meta name="keywords" content="Pakistan travel, tourism, Hunza, Swat, Skardu, travel photography, drone footage, Travio">
+    <meta name="author" content="Umar Shah">
+    <title>Travio — Umar Shah | Pakistan's Premier Travel Experience</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== LOADING SCREEN ===== -->
+    <div id="loader" class="loader">
+        <div class="loader-inner">
+            <div class="loader-plane">✈</div>
+            <div class="loader-logo">TRAVIO</div>
+            <div class="loader-tagline">Pakistan's Premier Travel Experience</div>
+            <div class="loader-bar-wrap">
+                <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN APP ===== -->
+    <div class="app" id="app">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-plane">✈</span>
+                    <span class="logo-text">TRAVIO</span>
+                </div>
+                <button class="sidebar-toggle-btn" id="sidebarToggle" title="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">US</div>
+                <div class="profile-details">
+                    <div class="profile-name">Umar Shah</div>
+                    <div class="profile-role">Travel Photographer</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" id="sidebarNav">
+                <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                    <span class="nav-icon"><i class="fas fa-th-large"></i></span>
+                    <span class="nav-label">Dashboard</span>
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="globe" id="nav-globe">
+                    <span class="nav-icon"><i class="fas fa-map"></i></span>
+                    <span class="nav-label">Explore Map</span>
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="photos" id="nav-photos">
+                    <span class="nav-icon"><i class="fas fa-images"></i></span>
+                    <span class="nav-label">Photo Gallery</span>
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="videos" id="nav-videos">
+                    <span class="nav-icon"><i class="fas fa-video"></i></span>
+                    <span class="nav-label">Video Gallery</span>
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="trips" id="nav-trips">
+                    <span class="nav-icon"><i class="fas fa-map-marked-alt"></i></span>
+                    <span class="nav-label">My Trips</span>
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="services" id="nav-services">
+                    <span class="nav-icon"><i class="fas fa-concierge-bell"></i></span>
+                    <span class="nav-label">Services</span>
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="about" id="nav-about">
+                    <span class="nav-icon"><i class="fas fa-user-circle"></i></span>
+                    <span class="nav-label">About Me</span>
+                    <span class="nav-glow"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="contact" id="nav-contact">
+                    <span class="nav-icon"><i class="fas fa-envelope"></i></span>
+                    <span class="nav-label">Contact</span>
+                    <span class="nav-glow"></span>
+                </a>
+            </nav>
+
+            <div class="sidebar-social">
+                <a href="https://wa.me/923000000000" class="social-link whatsapp" target="_blank" title="WhatsApp" id="sidebar-whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://instagram.com/travio.pk" class="social-link instagram" target="_blank" title="Instagram" id="sidebar-instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://facebook.com/TravioPakistan" class="social-link facebook" target="_blank" title="Facebook" id="sidebar-facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+            </div>
+
+
+
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content" id="mainContent">
+
+            <!-- TOP NAVBAR -->
+            <nav class="top-navbar" id="topNavbar">
+                <div class="top-navbar-right">
+                    <!-- Travio brand label -->
+                    <span class="top-navbar-brand">Travio</span>
+
+                    <div class="top-navbar-divider"></div>
+
+                    <!-- Theme Toggle Switch -->
+                    <div class="theme-switch-wrap" id="themeSwitchWrap">
+                        <i class="fas fa-moon ts-icon ts-moon"></i>
+                        <label class="theme-switch" title="Toggle Light / Dark Mode">
+                            <input type="checkbox" id="themeToggle">
+                            <span class="ts-slider"></span>
+                        </label>
+                        <i class="fas fa-sun ts-icon ts-sun"></i>
+                    </div>
+
+                    <div class="top-navbar-divider"></div>
+
+                    <!-- User Avatar -->
+                    <div class="top-navbar-avatar" title="Umar Shah">US</div>
+                </div>
+            </nav>
+
+            <!-- Mobile Header -->
+            <div class="mobile-header">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <span class="mobile-logo">TRAVIO</span>
+                <div class="mobile-social">
+                    <a href="https://wa.me/923000000000" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- ============ PAGE: DASHBOARD ============ -->
+            <div id="page-dashboard" class="page active">
+
+                <div class="db-grid-container">
+
+                    <!-- HERO / WELCOME CARD -->
+                    <div class="db-card db-card-hero">
+                        <div class="db-hero-bg">
+                            <div class="db-hero-grid-overlay"></div>
+                            <div class="db-hero-orb db-hero-orb-1"></div>
+                            <div class="db-hero-orb db-hero-orb-2"></div>
+                        </div>
+                        <div class="db-hero-main-layout">
+                            <div class="db-hero-content">
+                                <div class="db-hero-badge">
+                                    <span class="db-hero-badge-dot"></span>
+                                    Pakistan's Travel Explorer
+                                </div>
+                                <h1 class="db-hero-title">
+                                    <span class="db-hero-sub">Welcome to</span>
+                                    <span class="db-hero-brand">TRAVIO</span>
+                                </h1>
+                                <p class="db-hero-description">
+                                    Discover Pakistan's most breathtaking destinations through the lens of Umar Shah — where every frame is captured with a DSLR and every vista is revealed by drone.
+                                </p>
+                                <div class="db-hero-buttons">
+                                    <button class="btn-primary" onclick="navigateTo('trips')">
+                                        <i class="fas fa-map-marked-alt"></i> Explore Trips
+                                    </button>
+                                    <button class="btn-ghost" onclick="navigateTo('globe')">
+                                        <i class="fas fa-globe-asia"></i> View Globe
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- RIGHT SIDE IMAGE: TRAVEL VAN IN SCENIC MOUNTAINS -->
+                            <div class="db-hero-image-panel">
+                                <div class="db-hero-van-img" style="background-image: url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=80')"></div>
+                                <div class="db-hero-van-overlay">
+                                    <span class="db-van-badge"><i class="fas fa-bus"></i> Travio Expeditions</span>
+                                    <div class="db-van-title">Your Journey Begins Here</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FEATURED DESTINATIONS CARD -->
+                    <div class="db-card db-card-destinations">
+                        <div class="db-card-head">
+                            <div>
+                                <h2 class="db-card-title">Featured Destinations</h2>
+                                <p class="db-card-sub">Handpicked from Pakistan's most stunning locations</p>
+                            </div>
+                            <button class="btn-text" onclick="navigateTo('trips')">
+                                View All <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <div class="db-destinations-grid" id="featuredDestinations"></div>
+                    </div>
+
+                    <!-- STATISTICS CARD -->
+                    <div class="db-card db-card-stats">
+                        <div class="db-stats-grid">
+                            <div class="db-stat-item">
+                                <div class="stat-num" data-target="30">0</div>
+                                <div class="stat-lbl">Places Visited</div>
+                                <div class="stat-ico"><i class="fas fa-map-pin"></i></div>
+                            </div>
+                            <div class="db-stat-item">
+                                <div class="stat-num" data-target="1">0</div>
+                                <div class="stat-lbl">Countries</div>
+                                <div class="stat-ico"><i class="fas fa-flag"></i></div>
+                            </div>
+                            <div class="db-stat-item">
+                                <div class="stat-num" data-target="500">0</div>
+                                <div class="stat-lbl">HD Photos</div>
+                                <div class="stat-ico"><i class="fas fa-camera"></i></div>
+                            </div>
+                            <div class="db-stat-item">
+                                <div class="stat-num" data-target="50">0</div>
+                                <div class="stat-lbl">Drone Videos</div>
+                                <div class="stat-ico"><i class="fas fa-helicopter"></i></div>
+                            </div>
+                            <div class="db-stat-item">
+                                <div class="stat-num" data-target="5">0</div>
+                                <div class="stat-lbl">Years Traveling</div>
+                                <div class="stat-ico"><i class="fas fa-star"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MY GEAR CARD -->
+                    <div class="db-card db-card-gear">
+                        <div class="db-card-head">
+                            <div>
+                                <h2 class="db-card-title">My Gear</h2>
+                                <p class="db-card-sub">Professional equipment for world-class captures</p>
+                            </div>
+                        </div>
+                        <div class="db-gear-grid">
+                            <div class="db-gear-card">
+                                <div class="db-gear-meta">
+                                    <div class="db-gear-icon-wrap"><i class="fas fa-camera"></i></div>
+                                    <div>
+                                        <h4>DSLR Camera</h4>
+                                        <p>Professional photography</p>
+                                    </div>
+                                </div>
+                                <div class="db-gear-img" style="background-image: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300&q=80')"></div>
+                            </div>
+                            <div class="db-gear-card">
+                                <div class="db-gear-meta">
+                                    <div class="db-gear-icon-wrap"><i class="fas fa-helicopter"></i></div>
+                                    <div>
+                                        <h4>Drone</h4>
+                                        <p>Aerial footage and vistas</p>
+                                    </div>
+                                </div>
+                                <div class="db-gear-img" style="background-image: url('https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=300&q=80')"></div>
+                            </div>
+                            <div class="db-gear-card">
+                                <div class="db-gear-meta">
+                                    <div class="db-gear-icon-wrap"><i class="fas fa-film"></i></div>
+                                    <div>
+                                        <h4>Full HD Video</h4>
+                                        <p>Crystal-clear movies</p>
+                                    </div>
+                                </div>
+                                <div class="db-gear-img" style="background-image: url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=300&q=80')"></div>
+                            </div>
+                            <div class="db-gear-card">
+                                <div class="db-gear-meta">
+                                    <div class="db-gear-icon-wrap"><i class="fas fa-mountain"></i></div>
+                                    <div>
+                                        <h4>All Terrain</h4>
+                                        <p>From peaks to shores</p>
+                                    </div>
+                                </div>
+                                <div class="db-gear-img" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=300&q=80')"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- END DASHBOARD -->
+
+            <!-- ============ PAGE: MAP ============ -->
+            <div id="page-globe" class="page">
+                <div class="page-header-card">
+                    <h1 class="page-title">Interactive Map</h1>
+                    <p class="page-desc">Explore every place I've visited across Pakistan on this interactive map. Click any glowing marker to discover more.</p>
+                </div>
+                <div class="globe-wrap">
+                    <div id="globeCanvas" class="globe-canvas"></div>
+                    <div class="globe-legend">
+                        <div class="globe-legend-dot"></div>
+                        <span>Visited Places</span>
+                    </div>
+                    <div class="globe-hint">🖱 Drag to pan • Scroll to zoom • Click markers</div>
+                </div>
+            </div>
+            <!-- END GLOBE -->
+
+            <!-- ============ PAGE: PHOTOS ============ -->
+            <div id="page-photos" class="page">
+                <div class="page-header-card">
+                    <h1 class="page-title">Photo Gallery</h1>
+                    <p class="page-desc">HD photography from across Pakistan's most stunning landscapes, captured with a professional DSLR.</p>
+                </div>
+                <div class="filter-strip" id="photoFilters">
+                    <button class="filter-btn active" data-filter="all">All Photos</button>
+                    <button class="filter-btn" data-filter="mountains">Mountains</button>
+                    <button class="filter-btn" data-filter="valleys">Valleys</button>
+                    <button class="filter-btn" data-filter="lakes">Lakes</button>
+                    <button class="filter-btn" data-filter="historical">Historical</button>
+                    <button class="filter-btn" data-filter="cities">Cities</button>
+                </div>
+                <div class="photo-masonry" id="photoGrid"></div>
+            </div>
+            <!-- END PHOTOS -->
+
+            <!-- ============ PAGE: VIDEOS ============ -->
+            <div id="page-videos" class="page">
+                <div class="page-header-card">
+                    <h1 class="page-title">Video Gallery</h1>
+                    <p class="page-desc">Cinematic drone footage and DSLR travel films from the most beautiful corners of Pakistan.</p>
+                </div>
+                <div class="video-grid" id="videoGrid"></div>
+            </div>
+            <!-- END VIDEOS -->
+
+            <!-- ============ PAGE: TRIPS ============ -->
+            <div id="page-trips" class="page">
+                <div class="page-header-card">
+                    <h1 class="page-title">My Trips</h1>
+                    <p class="page-desc">Every journey I've taken across the magnificent land of Pakistan — from the highest peaks to historical cities.</p>
+                </div>
+                <div class="trips-grid" id="tripsGrid"></div>
+            </div>
+            <!-- END TRIPS -->
+
+            <!-- ============ PAGE: SERVICES ============ -->
+            <div id="page-services" class="page">
+                <div class="page-header-card">
+                    <h1 class="page-title">Our Services</h1>
+                    <p class="page-desc">Let Travio guide you through the most unforgettable travel experiences Pakistan has to offer.</p>
+                </div>
+                <div class="services-wrap">
+                    <div class="service-card featured">
+                        <div class="service-badge">⭐ Most Popular</div>
+                        <div class="service-icon-wrap"><i class="fas fa-mountain"></i></div>
+                        <h3>Northern Pakistan Tour</h3>
+                        <p>Experience the majestic beauty of Hunza, Skardu, Fairy Meadows, and Gilgit-Baltistan's legendary landscapes.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> 7–14 Day Packages</li>
+                            <li><i class="fas fa-check"></i> Professional Guide</li>
+                            <li><i class="fas fa-check"></i> HD Photography Included</li>
+                            <li><i class="fas fa-check"></i> Drone Footage Sessions</li>
+                            <li><i class="fas fa-check"></i> Accommodation Arranged</li>
+                        </ul>
+                        <button class="btn-primary" onclick="navigateTo('contact')">Book Now</button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-wrap"><i class="fas fa-city"></i></div>
+                        <h3>Cultural City Tour</h3>
+                        <p>Explore the historical richness of Lahore, Peshawar, and Multan — from Mughal monuments to vibrant bazaars.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> 3–5 Day Packages</li>
+                            <li><i class="fas fa-check"></i> Historical Sites</li>
+                            <li><i class="fas fa-check"></i> Local Food Tours</li>
+                            <li><i class="fas fa-check"></i> Photography Sessions</li>
+                        </ul>
+                        <button class="btn-outline" onclick="navigateTo('contact')">Inquire Now</button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-wrap"><i class="fas fa-camera-retro"></i></div>
+                        <h3>Photography Tour</h3>
+                        <p>Specially crafted for photography enthusiasts with expert-led DSLR and drone shooting sessions.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> Expert Photography Guide</li>
+                            <li><i class="fas fa-check"></i> Best Shot Locations</li>
+                            <li><i class="fas fa-check"></i> Drone Flying Sessions</li>
+                            <li><i class="fas fa-check"></i> Sunrise/Sunset Captures</li>
+                        </ul>
+                        <button class="btn-outline" onclick="navigateTo('contact')">Inquire Now</button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-wrap"><i class="fas fa-snowflake"></i></div>
+                        <h3>Winter Wonderland</h3>
+                        <p>Discover Pakistan's snow-covered peaks, frozen lakes, and winter landscapes in full cinematic glory.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> Ski Resort Visits</li>
+                            <li><i class="fas fa-check"></i> Frozen Lake Treks</li>
+                            <li><i class="fas fa-check"></i> Snow Photography</li>
+                            <li><i class="fas fa-check"></i> Winter Camping</li>
+                        </ul>
+                        <button class="btn-outline" onclick="navigateTo('contact')">Inquire Now</button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-wrap"><i class="fas fa-users"></i></div>
+                        <h3>Group Tours</h3>
+                        <p>Custom packages for families, friend groups, and corporate teams with special group discounts.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> Custom Itineraries</li>
+                            <li><i class="fas fa-check"></i> Group Discounts</li>
+                            <li><i class="fas fa-check"></i> Transport Included</li>
+                            <li><i class="fas fa-check"></i> Full Trip Support</li>
+                        </ul>
+                        <button class="btn-outline" onclick="navigateTo('contact')">Inquire Now</button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-wrap"><i class="fas fa-route"></i></div>
+                        <h3>Custom Tours</h3>
+                        <p>Plan your perfect Pakistan adventure with a fully personalized itinerary tailored just for you.</p>
+                        <ul class="service-list">
+                            <li><i class="fas fa-check"></i> Fully Customizable</li>
+                            <li><i class="fas fa-check"></i> Any Duration</li>
+                            <li><i class="fas fa-check"></i> Any Destination</li>
+                            <li><i class="fas fa-check"></i> Budget-Friendly Options</li>
+                        </ul>
+                        <button class="btn-outline" onclick="navigateTo('contact')">Inquire Now</button>
+                    </div>
+                </div>
+            </div>
+            <!-- END SERVICES -->
+
+            <!-- ============ PAGE: ABOUT ============ -->
+            <div id="page-about" class="page">
+                <div class="about-hero">
+                    <div class="about-hero-visual">
+                        <div class="about-photo-frame">
+                            <div class="about-photo-placeholder" id="aboutPhotoPlaceholder">
+                                <i class="fas fa-user-circle"></i>
+                                <p>Upload Your Photo</p>
+                                <span>Replace with your professional photo</span>
+                            </div>
+                            <input type="file" id="aboutPhotoInput" accept="image/*" style="display: none;">
+                        </div>
+                    </div>
+                    <div class="about-hero-text">
+                        <div class="about-badge">📸 Travel Photographer & Tour Guide</div>
+                        <h1 class="about-title">Hi, I'm <span class="text-gradient">Umar Shah</span></h1>
+                        <p class="about-bio">
+                            I'm a passionate travel photographer and tourism guide based in Pakistan. With my DSLR camera and drone,
+                            I've captured the breathtaking beauty of Pakistan's most stunning locations — from the mighty Karakoram peaks
+                            to the ancient bazaars of Lahore.
+                        </p>
+                        <p class="about-bio">
+                            Through Travio, my mission is to share Pakistan's incredible beauty with the world and help travelers
+                            experience the adventure of a lifetime. Every trip I lead is a carefully crafted experience designed
+                            to create memories that last forever.
+                        </p>
+                        <div class="about-stats-row">
+                            <div class="about-stat">
+                                <span class="about-stat-num">30+</span>
+                                <span class="about-stat-label">Places</span>
+                            </div>
+                            <div class="about-stat">
+                                <span class="about-stat-num">500+</span>
+                                <span class="about-stat-label">HD Photos</span>
+                            </div>
+                            <div class="about-stat">
+                                <span class="about-stat-num">5+</span>
+                                <span class="about-stat-label">Years</span>
+                            </div>
+                            <div class="about-stat">
+                                <span class="about-stat-num">50+</span>
+                                <span class="about-stat-label">Drone Videos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-head">
+                        <div>
+                            <h2 class="section-title">My Equipment</h2>
+                            <p class="section-sub">Tools that make the magic happen</p>
+                        </div>
+                    </div>
+                    <div class="eq-grid">
+                        <div class="eq-card">
+                            <div class="eq-icon"><i class="fas fa-camera"></i></div>
+                            <h4>Professional DSLR</h4>
+                            <p>Captures landscapes and portraits in stunning detail with rich, vibrant color reproduction</p>
+                        </div>
+                        <div class="eq-card">
+                            <div class="eq-icon"><i class="fas fa-helicopter"></i></div>
+                            <h4>Drone</h4>
+                            <p>High-performance aerial drone delivering breathtaking overhead shots and smooth cinematic video</p>
+                        </div>
+                        <div class="eq-card">
+                            <div class="eq-icon"><i class="fas fa-film"></i></div>
+                            <h4>Full HD Video</h4>
+                            <p>All footage is captured in Full HD quality for an immersive, crystal-clear viewing experience</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <div class="section-head">
+                        <div>
+                            <h2 class="section-title">My Philosophy</h2>
+                            <p class="section-sub">The values that guide every journey</p>
+                        </div>
+                    </div>
+                    <div class="philosophy-grid">
+                        <div class="philosophy-card">
+                            <div class="ph-icon"><i class="fas fa-heart"></i></div>
+                            <h4>Passion First</h4>
+                            <p>Every journey is driven by genuine love for Pakistan's natural beauty and cultural heritage</p>
+                        </div>
+                        <div class="philosophy-card">
+                            <div class="ph-icon"><i class="fas fa-shield-alt"></i></div>
+                            <h4>Safety Always</h4>
+                            <p>Your safety is my top priority — every trip is carefully planned with full safety protocols</p>
+                        </div>
+                        <div class="philosophy-card">
+                            <div class="ph-icon"><i class="fas fa-leaf"></i></div>
+                            <h4>Responsible Travel</h4>
+                            <p>We travel responsibly, respecting local communities and preserving natural environments</p>
+                        </div>
+                        <div class="philosophy-card">
+                            <div class="ph-icon"><i class="fas fa-star"></i></div>
+                            <h4>Lasting Memories</h4>
+                            <p>Creating experiences that stay with you forever, beautifully captured in stunning HD quality</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END ABOUT -->
+
+            <!-- ============ PAGE: CONTACT ============ -->
+            <div id="page-contact" class="page">
+                <div class="page-header-card">
+                    <h1 class="page-title">Get In Touch</h1>
+                    <p class="page-desc">Ready to explore Pakistan? Let's plan your perfect adventure together. Reach out and I'll get back to you within 24 hours.</p>
+                </div>
+                <div class="contact-layout">
+                    <div class="contact-info-col">
+                        <h3>Let's Connect</h3>
+                        <p>Whether you're planning your first Pakistan trip or a custom adventure, I'm here to make it extraordinary.</p>
+                        <div class="contact-cards">
+                            <a href="https://wa.me/923000000000" class="contact-card whatsapp" target="_blank" id="contact-whatsapp">
+                                <div class="contact-card-icon"><i class="fab fa-whatsapp"></i></div>
+                                <div>
+                                    <span class="cc-label">WhatsApp</span>
+                                    <span class="cc-value">+92 300 0000000</span>
+                                </div>
+                                <i class="fas fa-arrow-right cc-arrow"></i>
+                            </a>
+                            <a href="https://instagram.com/travio.pk" class="contact-card instagram" target="_blank" id="contact-instagram">
+                                <div class="contact-card-icon"><i class="fab fa-instagram"></i></div>
+                                <div>
+                                    <span class="cc-label">Instagram</span>
+                                    <span class="cc-value">@travio.pk</span>
+                                </div>
+                                <i class="fas fa-arrow-right cc-arrow"></i>
+                            </a>
+                            <a href="https://facebook.com/TravioPakistan" class="contact-card facebook" target="_blank" id="contact-facebook">
+                                <div class="contact-card-icon"><i class="fab fa-facebook-f"></i></div>
+                                <div>
+                                    <span class="cc-label">Facebook</span>
+                                    <span class="cc-value">Travio Pakistan</span>
+                                </div>
+                                <i class="fas fa-arrow-right cc-arrow"></i>
+                            </a>
+                        </div>
+                        <div class="contact-availability">
+                            <div class="avail-dot"></div>
+                            <span>Available for bookings & inquiries</span>
+                        </div>
+                    </div>
+                    <div class="contact-form-col">
+                        <form class="contact-form" id="contactForm" novalidate>
+                            <h3>Send a Message</h3>
+                            <div class="form-row-2">
+                                <div class="form-field">
+                                    <label for="fName">Your Name</label>
+                                    <input type="text" id="fName" placeholder="Ahmed Khan" required>
+                                </div>
+                                <div class="form-field">
+                                    <label for="fEmail">Email Address</label>
+                                    <input type="email" id="fEmail" placeholder="ahmed@example.com" required>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label for="fPhone">Phone / WhatsApp</label>
+                                <input type="tel" id="fPhone" placeholder="+92 300 0000000">
+                            </div>
+                            <div class="form-field">
+                                <label for="fService">Interested In</label>
+                                <select id="fService">
+                                    <option value="">Select a service...</option>
+                                    <option value="northern">Northern Pakistan Tour</option>
+                                    <option value="cultural">Cultural City Tour</option>
+                                    <option value="photography">Photography Tour</option>
+                                    <option value="winter">Winter Wonderland</option>
+                                    <option value="group">Group Tour</option>
+                                    <option value="custom">Custom Tour</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="fMessage">Your Message</label>
+                                <textarea id="fMessage" rows="5" placeholder="Tell me about your dream Pakistan trip..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary btn-full" id="submitBtn">
+                                <i class="fas fa-paper-plane"></i>
+                                Send Message
+                            </button>
+                            <div class="form-success hidden" id="formSuccess">
+                                <i class="fas fa-check-circle"></i>
+                                Message sent! I'll get back to you within 24 hours.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <!-- END CONTACT -->
+
+        </main>
+    </div>
+
+    <!-- ===== LIGHTBOX ===== -->
+    <div id="lightbox" class="lightbox hidden">
+        <div class="lb-backdrop" onclick="closeLightbox()"></div>
+        <div class="lb-container">
+            <button class="lb-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+            <button class="lb-prev" id="lbPrev"><i class="fas fa-chevron-left"></i></button>
+            <button class="lb-next" id="lbNext"><i class="fas fa-chevron-right"></i></button>
+            <div class="lb-img-wrap">
+                <img id="lbImg" src="" alt="">
+            </div>
+            <div class="lb-info">
+                <div class="lb-caption" id="lbCaption"></div>
+                <div class="lb-counter" id="lbCounter"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MOBILE OVERLAY ===== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
